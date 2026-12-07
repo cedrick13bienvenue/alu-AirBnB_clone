@@ -4,6 +4,7 @@ import json
 
 from models.base_model import BaseModel
 from models.user import User
+from models.state import State
 
 
 class FileStorage:
@@ -14,6 +15,7 @@ class FileStorage:
     classes = {
         "BaseModel": BaseModel,
         "User": User,
+        "State": State,
     }
 
     def all(self):
