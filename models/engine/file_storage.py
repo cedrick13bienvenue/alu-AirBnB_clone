@@ -7,6 +7,7 @@ from models.user import User
 from models.state import State
 from models.city import City
 from models.amenity import Amenity
+from models.place import Place
 
 
 class FileStorage:
@@ -20,6 +21,7 @@ class FileStorage:
         "State": State,
         "City": City,
         "Amenity": Amenity,
+        "Place": Place,
     }
 
     def all(self):
