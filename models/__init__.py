@@ -1,2 +1,6 @@
 #!/usr/bin/python3
-"""Package holding the models of the AirBnB clone."""
+"""Creates the unique FileStorage instance used by the application."""
+from models.engine.file_storage import FileStorage
+
+storage = FileStorage()
+storage.reload()

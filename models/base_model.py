@@ -3,6 +3,8 @@
 import uuid
 from datetime import datetime
 
+import models
+
 
 class BaseModel:
     """Holds the id, the timestamps and the serialization of a model."""
@@ -26,6 +28,7 @@ class BaseModel:
             self.id = str(uuid.uuid4())
             self.created_at = datetime.now()
             self.updated_at = self.created_at
+            models.storage.new(self)
 
     def __str__(self):
         """Return the string form [<class name>] (<id>) <__dict__>."""
@@ -33,8 +36,9 @@ class BaseModel:
                                      self.__dict__)
 
     def save(self):
-        """Refresh updated_at with the current datetime."""
+        """Refresh updated_at and write every object to the JSON file."""
         self.updated_at = datetime.now()
+        models.storage.save()
 
     def to_dict(self):
         """Return a dictionary of the instance with ISO format datetimes."""
