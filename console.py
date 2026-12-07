@@ -15,6 +15,25 @@ def parse(arg):
         return arg.split()
 
 
+def cast_value(obj, attribute, value):
+    """Cast value to the type of the attribute, or guess a number type."""
+    current = getattr(obj, attribute, None)
+    for kind in (int, float):
+        if type(current) is kind:
+            try:
+                return kind(value)
+            except ValueError:
+                return value
+    if isinstance(current, str):
+        return value
+    for kind in (int, float):
+        try:
+            return kind(value)
+        except ValueError:
+            pass
+    return value
+
+
 class HBNBCommand(cmd.Cmd):
     """Command interpreter that manages the AirBnB objects."""
 
@@ -85,6 +104,37 @@ class HBNBCommand(cmd.Cmd):
             return
         del storage.all()["{}.{}".format(args[0], args[1])]
         storage.save()
+
+    def do_all(self, arg):
+        """Print every instance, or every instance of one class
+        Usage: all [<class name>]
+        """
+        args = parse(arg)
+        if args and args[0] not in FileStorage.classes:
+            print("** class doesn't exist **")
+            return
+        print([str(obj) for obj in storage.all().values()
+               if not args or type(obj).__name__ == args[0]])
+
+    def do_update(self, arg):
+        """Add or update one attribute of an instance and save it
+        Usage: update <class name> <id> <attribute name> "<attribute value>"
+        """
+        args = parse(arg)
+        obj = self.get_instance(args)
+        if obj is None:
+            return
+        if len(args) < 3:
+            print("** attribute name missing **")
+            return
+        if len(args) < 4:
+            print("** value missing **")
+            return
+        attribute = args[2]
+        if attribute in ("id", "created_at", "updated_at"):
+            return
+        setattr(obj, attribute, cast_value(obj, attribute, args[3]))
+        obj.save()
 
 
 if __name__ == '__main__':
