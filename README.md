@@ -97,3 +97,7 @@ echo "python3 -m unittest discover tests" | bash
 ## Requirements
 - Ubuntu 20.04 LTS, Python 3.8.5
 - Code follows `pycodestyle` 2.7
+
+## Web static
+The `web_static` folder holds the static HTML and CSS prototype of the
+front end. See [web_static/README.md](./web_static/README.md).
