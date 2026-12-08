@@ -1,0 +1,15 @@
+header {
+  background-color: #FFFFFF;
+  height: 70px;
+  width: 100%;
+  border-bottom: 1px solid #CCCCCC;
+  display: flex;
+  align-items: center;
+}
+
+header .logo {
+  width: 142px;
+  height: 60px;
+  margin-left: 20px;
+  background: url("../images/logo.svg") no-repeat left center;
+}
