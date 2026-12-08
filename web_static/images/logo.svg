@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="60" viewBox="0 0 142 60">
+  <rect x="2" y="10" width="40" height="40" rx="10" fill="#FF5A5F"/>
+  <path d="M22 18 L34 30 L30 30 L30 42 L14 42 L14 30 L10 30 Z" fill="#FFFFFF"/>
+  <text x="50" y="40" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#FF5A5F">hbnb</text>
+</svg>
